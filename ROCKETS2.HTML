@@ -1,0 +1,2904 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latest Rockets</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0e1a;
+      color: #ffffff;
+      min-height: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 14, 26, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 0;
+      z-index: 1000;
+    }
+
+    .nav-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: #a0a0a0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-links a:hover::before,
+    .nav-links a.active::before {
+      opacity: 1;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+
+
+    /* Page Container */
+    .page {
+      display: none;
+      padding-top: 90px;
+      min-height: 100%;
+      animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Front Page Styles */
+    #front {
+      padding-top: 0;
+    }
+
+    .front-hero {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 50%, #0a0e1a 100%);
+    }
+
+    .front-content {
+      text-align: center;
+      z-index: 2;
+      position: relative;
+      max-width: 600px;
+      padding: 2rem;
+    }
+
+    #front-title {
+      font-size: 5rem;
+      font-weight: 900;
+      margin: 0 0 1rem 0;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    #front-subtitle {
+      font-size: 1.5rem;
+      color: #b0b0b0;
+      margin: 0 0 3rem 0;
+      line-height: 1.6;
+    }
+
+    .enter-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 1.25rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(20px);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .enter-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .button-arrow {
+      font-size: 1.25rem;
+      transition: transform 0.3s ease;
+    }
+
+    .enter-button:hover .button-arrow {
+      transform: translateX(4px);
+    }
+
+    .rocket-showcase {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 1;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .rocket-image {
+      animation: float 6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+    }
+
+    .rocket-1 {
+      animation-delay: 0s;
+      transform: translateY(-20px);
+    }
+
+    .rocket-2 {
+      animation-delay: -2s;
+      transform: translateY(10px);
+    }
+
+    .rocket-3 {
+      animation-delay: -4s;
+      transform: translateY(-10px);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 0 0 50px 50px;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin: 0 0 1.5rem 0;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      color: #b0b0b0;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Content Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    /* Rocket Cards */
+    .rocket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .rocket-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .rocket-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: 24px;
+    }
+
+    .rocket-card:hover::before {
+      opacity: 1;
+    }
+
+    .rocket-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .rocket-icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .rocket-card h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 1rem 0;
+      color: #ffffff;
+      position: relative;
+      z-index: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .rocket-card p {
+      color: #b0b0b0;
+      line-height: 1.7;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+      font-size: 1.05rem;
+    }
+
+    .specs {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .spec-label {
+      color: #888888;
+      font-weight: 500;
+    }
+
+    .spec-value {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Detail Page */
+    .detail-header {
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    .detail-header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin: 0 0 1rem 0;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 16px;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .back-button:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(-8px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .detail-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .detail-section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .detail-section h2 {
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .detail-section p {
+      color: #b0b0b0;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      color: #888888;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* About Page */
+    .about-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Front Page Login Form */
+    .login-form-container {
+      max-width: 450px;
+      margin: 3rem auto 0;
+      animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .login-form {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .login-form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .login-form-group label {
+      display: block;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .login-form-group input,
+    .login-form-group select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .login-form-group input:focus,
+    .login-form-group select:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+    }
+
+    .login-form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .login-form-group select option {
+      background: #1a1f2e;
+      color: #ffffff;
+    }
+
+    .login-submit-button {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 1rem;
+    }
+
+    .login-submit-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .login-submit-button .button-arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .login-submit-button:hover .button-arrow {
+      transform: translateX(4px);
+    }
+
+    .front-error-message {
+      background: rgba(239, 68, 68, 0.15);
+      border: 2px solid rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .login-success {
+      text-align: center;
+      margin-top: 3rem;
+      animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .welcome-message {
+      background: rgba(34, 197, 94, 0.1);
+      border: 2px solid rgba(34, 197, 94, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .welcome-message h2 {
+      color: #22c55e;
+      margin: 0 0 0.75rem 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .welcome-message p {
+      color: rgba(34, 197, 94, 0.9);
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Registration Form */
+    .register-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .register-form {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 3rem;
+      backdrop-filter: blur(10px);
+      margin-top: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 2rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .form-group select option {
+      background: #1a1f2e;
+      color: #ffffff;
+    }
+
+    .submit-button {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 1.25rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(20px);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 1rem;
+    }
+
+    .submit-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .success-message {
+      background: rgba(34, 197, 94, 0.1);
+      border: 2px solid rgba(34, 197, 94, 0.3);
+      color: #22c55e;
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-top: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 2px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-top: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 0.5rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .about-section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 3rem;
+      margin-bottom: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .about-section h2 {
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 2rem;
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Rocket Sections */
+    .rocket-section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      color: #ffffff;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      overflow-x: auto;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 16px;
+    }
+
+    .rocket-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .rocket-table th {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1.25rem 1rem;
+      text-align: left;
+      font-size: 1rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .rocket-table td {
+      padding: 1rem;
+      color: #b0b0b0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.95rem;
+    }
+
+    .rocket-table td strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .rocket-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .rocket-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .about-section p {
+      color: #b0b0b0;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .timeline {
+      margin-top: 2.5rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+      border-left: 3px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(10, 14, 26, 1);
+    }
+
+    .timeline-year {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      min-width: 100px;
+      letter-spacing: -0.02em;
+    }
+
+    .timeline-content h3 {
+      margin: 0 0 0.75rem 0;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .timeline-content p {
+      margin: 0;
+      color: #b0b0b0;
+      line-height: 1.6;
+    }
+
+    /* Page Titles */
+    .page-title {
+      text-align: center;
+      font-size: 4rem;
+      font-weight: 900;
+      margin-bottom: 4rem;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+    }
+
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-content {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .nav-links {
+        gap: 0.25rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+      }
+
+      /* Front page mobile */
+      #front-title {
+        font-size: 3.5rem;
+      }
+
+      #front-subtitle {
+        font-size: 1.2rem;
+      }
+
+      .rocket-showcase {
+        opacity: 0.2;
+      }
+
+      .rocket-image {
+        transform: scale(0.8);
+      }
+
+      .rocket-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .detail-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .timeline-year {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation -->
+  <nav>
+   <div class="nav-content">
+    <div class="logo" id="site-title">
+     🚀 Latest Rockets
+    </div>
+    <ul class="nav-links">
+     <li><a href="#front" class="nav-link" data-page="front">Front</a></li>
+     <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+     <li><a href="#rockets" class="nav-link" data-page="rockets">Rockets</a></li>
+     <li><a href="#missions" class="nav-link" data-page="missions">Missions</a></li>
+     <li><a href="#companies" class="nav-link" data-page="companies">Companies</a></li>
+     <li><a href="#timeline" class="nav-link" data-page="timeline">Timeline</a></li>
+     <li><a href="#news" class="nav-link" data-page="news">News</a></li>
+     <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+     <li><a href="#register" class="nav-link" data-page="register">Register</a></li>
+    </ul>
+   </div>
+  </nav><!-- Front Page -->
+  <div id="front" class="page active">
+   <div class="front-hero">
+    <div class="front-content">
+     <h1 id="front-title">🚀 Latest Rockets</h1>
+     <p id="front-subtitle">Explore the Future of Space Travel</p><!-- Login Form -->
+     <div class="login-form-container" id="loginFormContainer">
+      <div class="login-form">
+       <h2 style="color: #ffffff; margin-bottom: 1.5rem; font-size: 1.5rem; font-weight: 600;">Login to Continue</h2>
+       <form id="frontLoginForm">
+        <div class="login-form-group"><label for="frontName">Full Name</label> <input type="text" id="frontName" name="fullName" placeholder="Enter your full name" required>
+        </div>
+        <div class="login-form-group"><label for="frontUsn">University Seat Number (USN)</label> <input type="text" id="frontUsn" name="usn" placeholder="Enter your USN (e.g., 1AB21CS001)" required pattern="[0-9][A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{3}" title="Please enter a valid USN format">
+        </div>
+        <div class="login-form-group"><label for="frontBranch">Branch/Department</label> <select id="frontBranch" name="branch" required> <option value="">Select your branch</option> <option value="Computer Science Engineering">Computer Science Engineering (CSE)</option> <option value="Information Science Engineering">Information Science Engineering (ISE)</option> <option value="Electronics and Communication">Electronics and Communication (ECE)</option> <option value="Electrical Engineering">Electrical Engineering (EEE)</option> <option value="Mechanical Engineering">Mechanical Engineering (ME)</option> <option value="Civil Engineering">Civil Engineering (CE)</option> <option value="Aerospace Engineering">Aerospace Engineering (AE)</option> <option value="Chemical Engineering">Chemical Engineering (CHE)</option> <option value="Biotechnology">Biotechnology (BT)</option> <option value="Industrial Engineering">Industrial Engineering (IE)</option> <option value="Other">Other</option> </select>
+        </div><button type="submit" class="login-submit-button" id="frontLoginBtn"> <span class="button-text">Enter Space Gallery</span> <span class="button-arrow">→</span> </button>
+        <div id="frontErrorMessage" class="front-error-message">
+         ❌ Please fill in all fields correctly to continue.
+        </div>
+       </form>
+      </div>
+     </div><!-- Success State (Hidden Initially) -->
+     <div class="login-success" id="loginSuccess" style="display: none;">
+      <div class="welcome-message">
+       <h2 id="welcomeText">Welcome, Student!</h2>
+       <p>You're now logged in to explore the latest rockets and space technology.</p>
+      </div><button class="enter-button" onclick="navigateToPage('home')"> Enter Space Gallery <span class="button-arrow">→</span> </button>
+     </div>
+    </div>
+    <div class="rocket-showcase">
+     <div class="rocket-image rocket-1">
+      <svg width="120" height="300" viewbox="0 0 120 300" fill="none"><!-- Starship --> <defs>
+        <lineargradient id="starshipGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#e5e7eb" />
+         <stop offset="50%" style="stop-color:#f9fafb" />
+         <stop offset="100%" style="stop-color:#d1d5db" />
+        </lineargradient>
+        <lineargradient id="flameGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+         <stop offset="0%" style="stop-color:#fbbf24" />
+         <stop offset="50%" style="stop-color:#f59e0b" />
+         <stop offset="100%" style="stop-color:#dc2626" />
+        </lineargradient>
+       </defs> <!-- Main body --> <rect x="30" y="50" width="60" height="200" rx="30" fill="url(#starshipGradient)" stroke="#9ca3af" stroke-width="2" /> <!-- Nose cone --> <path d="M30 50 Q60 20 90 50" fill="url(#starshipGradient)" stroke="#9ca3af" stroke-width="2" /> <!-- Engine section --> <rect x="35" y="240" width="50" height="20" fill="#6b7280" /> <!-- Engines --> <circle cx="45" cy="255" r="4" fill="#374151" /> <circle cx="60" cy="255" r="4" fill="#374151" /> <circle cx="75" cy="255" r="4" fill="#374151" /> <!-- Flames --> <path d="M41 265 Q45 280 49 265" fill="url(#flameGradient)" opacity="0.8" /> <path d="M56 265 Q60 285 64 265" fill="url(#flameGradient)" opacity="0.8" /> <path d="M71 265 Q75 280 79 265" fill="url(#flameGradient)" opacity="0.8" /> <!-- Details --> <rect x="40" y="80" width="40" height="2" fill="#6b7280" /> <rect x="40" y="120" width="40" height="2" fill="#6b7280" /> <rect x="40" y="160" width="40" height="2" fill="#6b7280" />
+      </svg>
+     </div>
+     <div class="rocket-image rocket-2">
+      <svg width="100" height="280" viewbox="0 0 100 280" fill="none"><!-- Falcon Heavy --> <defs>
+        <lineargradient id="falconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#1f2937" />
+         <stop offset="50%" style="stop-color:#374151" />
+         <stop offset="100%" style="stop-color:#111827" />
+        </lineargradient>
+       </defs> <!-- Side boosters --> <rect x="5" y="60" width="25" height="180" rx="12" fill="url(#falconGradient)" stroke="#6b7280" stroke-width="1" /> <rect x="70" y="60" width="25" height="180" rx="12" fill="url(#falconGradient)" stroke="#6b7280" stroke-width="1" /> <!-- Center core --> <rect x="35" y="40" width="30" height="200" rx="15" fill="url(#falconGradient)" stroke="#6b7280" stroke-width="2" /> <!-- Nose cones --> <path d="M5 60 Q17.5 30 30 60" fill="url(#falconGradient)" stroke="#6b7280" stroke-width="1" /> <path d="M35 40 Q50 15 65 40" fill="url(#falconGradient)" stroke="#6b7280" stroke-width="2" /> <path d="M70 60 Q82.5 30 95 60" fill="url(#falconGradient)" stroke="#6b7280" stroke-width="1" /> <!-- Engine sections --> <rect x="8" y="235" width="19" height="15" fill="#4b5563" /> <rect x="38" y="235" width="24" height="15" fill="#4b5563" /> <rect x="73" y="235" width="19" height="15" fill="#4b5563" /> <!-- Engines --> <circle cx="12" cy="245" r="2" fill="#1f2937" /> <circle cx="17" cy="245" r="2" fill="#1f2937" /> <circle cx="22" cy="245" r="2" fill="#1f2937" /> <circle cx="43" cy="245" r="2" fill="#1f2937" /> <circle cx="50" cy="245" r="2" fill="#1f2937" /> <circle cx="57" cy="245" r="2" fill="#1f2937" /> <circle cx="77" cy="245" r="2" fill="#1f2937" /> <circle cx="82" cy="245" r="2" fill="#1f2937" /> <circle cx="87" cy="245" r="2" fill="#1f2937" /> <!-- Flames --> <path d="M10 255 Q12 270 14 255" fill="url(#flameGradient)" opacity="0.7" /> <path d="M15 255 Q17 275 19 255" fill="url(#flameGradient)" opacity="0.7" /> <path d="M20 255 Q22 270 24 255" fill="url(#flameGradient)" opacity="0.7" /> <path d="M41 255 Q43 275 45 255" fill="url(#flameGradient)" opacity="0.8" /> <path d="M48 255 Q50 280 52 255" fill="url(#flameGradient)" opacity="0.8" /> <path d="M55 255 Q57 275 59 255" fill="url(#flameGradient)" opacity="0.8" /> <path d="M75 255 Q77 270 79 255" fill="url(#flameGradient)" opacity="0.7" /> <path d="M80 255 Q82 275 84 255" fill="url(#flameGradient)" opacity="0.7" /> <path d="M85 255 Q87 270 89 255" fill="url(#flameGradient)" opacity="0.7" />
+      </svg>
+     </div>
+     <div class="rocket-image rocket-3">
+      <svg width="90" height="260" viewbox="0 0 90 260" fill="none"><!-- SLS --> <defs>
+        <lineargradient id="slsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#fbbf24" />
+         <stop offset="50%" style="stop-color:#f59e0b" />
+         <stop offset="100%" style="stop-color:#d97706" />
+        </lineargradient>
+        <lineargradient id="boosterGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#f3f4f6" />
+         <stop offset="50%" style="stop-color:#e5e7eb" />
+         <stop offset="100%" style="stop-color:#d1d5db" />
+        </lineargradient>
+       </defs> <!-- Solid boosters --> <rect x="5" y="50" width="20" height="160" rx="10" fill="url(#boosterGradient)" stroke="#9ca3af" stroke-width="1" /> <rect x="65" y="50" width="20" height="160" rx="10" fill="url(#boosterGradient)" stroke="#9ca3af" stroke-width="1" /> <!-- Core stage --> <rect x="30" y="40" width="30" height="170" rx="15" fill="url(#slsGradient)" stroke="#d97706" stroke-width="2" /> <!-- Upper stage --> <rect x="35" y="25" width="20" height="25" rx="10" fill="#6b7280" /> <!-- Orion capsule --> <circle cx="45" cy="20" r="12" fill="#1f2937" stroke="#374151" stroke-width="2" /> <!-- Launch escape system --> <rect x="42" y="5" width="6" height="10" rx="3" fill="#dc2626" /> <!-- Booster nozzles --> <rect x="8" y="205" width="14" height="15" fill="#4b5563" /> <rect x="68" y="205" width="14" height="15" fill="#4b5563" /> <!-- Core engines --> <rect x="33" y="205" width="24" height="15" fill="#4b5563" /> <!-- Engine details --> <circle cx="12" cy="215" r="3" fill="#1f2937" /> <circle cx="18" cy="215" r="3" fill="#1f2937" /> <circle cx="75" cy="215" r="3" fill="#1f2937" /> <circle cx="81" cy="215" r="3" fill="#1f2937" /> <circle cx="38" cy="215" r="2" fill="#1f2937" /> <circle cx="45" cy="215" r="2" fill="#1f2937" /> <circle cx="52" cy="215" r="2" fill="#1f2937" /> <!-- Flames --> <path d="M10 225 Q12 245 14 225" fill="url(#flameGradient)" opacity="0.9" /> <path d="M16 225 Q18 240 20 225" fill="url(#flameGradient)" opacity="0.9" /> <path d="M73 225 Q75 245 77 225" fill="url(#flameGradient)" opacity="0.9" /> <path d="M79 225 Q81 240 83 225" fill="url(#flameGradient)" opacity="0.9" /> <path d="M36 225 Q38 250 40 225" fill="url(#flameGradient)" opacity="0.8" /> <path d="M43 225 Q45 255 47 225" fill="url(#flameGradient)" opacity="0.8" /> <path d="M50 225 Q52 250 54 225" fill="url(#flameGradient)" opacity="0.8" />
+      </svg>
+     </div>
+    </div>
+   </div>
+  </div><!-- Home Page -->
+  <div id="home" class="page">
+   <div class="hero">
+    <h1 id="hero-title">Explore the Future of Space Travel</h1>
+    <p id="hero-subtitle">Discover the most advanced rockets pushing the boundaries of human exploration</p>
+   </div>
+   <div class="container">
+    <div class="rocket-grid">
+     <div class="rocket-card" onclick="navigateToDetail('starship')">
+      <div class="rocket-icon">
+       🚀
+      </div>
+      <h3 id="starship-name-home">SpaceX Starship</h3>
+      <p id="starship-description-home">The world's most powerful launch vehicle, designed for missions to Mars and beyond</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">120m</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">100+ tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Testing</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card" onclick="navigateToDetail('falcon')">
+      <div class="rocket-icon">
+       🛸
+      </div>
+      <h3 id="falcon-name-home">Falcon Heavy</h3>
+      <p id="falcon-description-home">The most powerful operational rocket, capable of lifting massive payloads to orbit</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">70m</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">63.8 tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card" onclick="navigateToDetail('vulcan')">
+      <div class="rocket-icon">
+       🌟
+      </div>
+      <h3 id="vulcan-name-home">Vulcan Centaur</h3>
+      <p id="vulcan-description-home">ULA's next-generation rocket combining reliability with cutting-edge technology</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">61.6m</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">27 tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Active</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card" onclick="navigateToDetail('sls')">
+      <div class="rocket-icon">
+       🚁
+      </div>
+      <h3 id="sls-name-home">NASA SLS</h3>
+      <p id="sls-description-home">NASA's most powerful rocket ever built, designed for deep space exploration and Artemis missions</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">98m</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">95 tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card" onclick="navigateToDetail('new-glenn')">
+      <div class="rocket-icon">
+       💫
+      </div>
+      <h3 id="new-glenn-name-home">Blue Origin New Glenn</h3>
+      <p id="new-glenn-description-home">Blue Origin's heavy-lift rocket with reusable first stage for commercial and government missions</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">95m</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">45 tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Development</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card" onclick="navigateToDetail('ariane6')">
+      <div class="rocket-icon">
+       🇪🇺
+      </div>
+      <h3 id="ariane6-name-home">Ariane 6</h3>
+      <p id="ariane6-description-home">Europe's versatile launcher providing independent access to space with flexible configurations</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">63m</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">21.6 tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Active</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card" onclick="navigateToDetail('long-march')">
+      <div class="rocket-icon">
+       🐉
+      </div>
+      <h3 id="long-march-name-home">Long March 9</h3>
+      <p id="long-march-description-home">China's super heavy-lift rocket designed for lunar missions and deep space exploration</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">103m</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">140 tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Development</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Rockets Page -->
+  <div id="rockets" class="page">
+   <div class="container">
+    <h1 class="page-title">All Rockets</h1><!-- Operational Rockets Section -->
+    <div class="rocket-section">
+     <h2 class="section-title">🚀 Operational Rockets</h2>
+     <div class="rocket-grid">
+      <div class="rocket-card" onclick="navigateToDetail('falcon')">
+       <div class="rocket-icon">
+        🛸
+       </div>
+       <h3 id="falcon-name-rockets">Falcon Heavy</h3>
+       <p id="falcon-description-rockets">The most powerful operational rocket, capable of lifting massive payloads to orbit</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">70m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">63.8 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card" onclick="navigateToDetail('sls')">
+       <div class="rocket-icon">
+        🚁
+       </div>
+       <h3 id="sls-name-rockets">NASA SLS</h3>
+       <p id="sls-description-rockets">NASA's most powerful rocket ever built, designed for deep space exploration and Artemis missions</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">98m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">95 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card" onclick="navigateToDetail('ariane6')">
+       <div class="rocket-icon">
+        🇪🇺
+       </div>
+       <h3 id="ariane6-name-rockets">Ariane 6</h3>
+       <p id="ariane6-description-rockets">Europe's versatile launcher providing independent access to space with flexible configurations</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">63m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">21.6 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Active</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card" onclick="navigateToDetail('vulcan')">
+       <div class="rocket-icon">
+        🌟
+       </div>
+       <h3 id="vulcan-name-rockets">Vulcan Centaur</h3>
+       <p id="vulcan-description-rockets">ULA's next-generation rocket combining reliability with cutting-edge technology</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">61.6m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">27 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Active</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- In Development Section -->
+    <div class="rocket-section">
+     <h2 class="section-title">🔬 In Development</h2>
+     <div class="rocket-grid">
+      <div class="rocket-card" onclick="navigateToDetail('starship')">
+       <div class="rocket-icon">
+        🚀
+       </div>
+       <h3 id="starship-name-rockets">SpaceX Starship</h3>
+       <p id="starship-description-rockets">The world's most powerful launch vehicle, designed for missions to Mars and beyond</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">120m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">100+ tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Testing</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card" onclick="navigateToDetail('new-glenn')">
+       <div class="rocket-icon">
+        💫
+       </div>
+       <h3 id="new-glenn-name-rockets">Blue Origin New Glenn</h3>
+       <p id="new-glenn-description-rockets">Blue Origin's heavy-lift rocket with reusable first stage for commercial and government missions</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">95m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">45 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Development</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card" onclick="navigateToDetail('long-march')">
+       <div class="rocket-icon">
+        🐉
+       </div>
+       <h3 id="long-march-name-rockets">Long March 9</h3>
+       <p id="long-march-description-rockets">China's super heavy-lift rocket designed for lunar missions and deep space exploration</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">103m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">140 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Development</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Additional Modern Rockets Section -->
+    <div class="rocket-section">
+     <h2 class="section-title">🌟 Other Notable Rockets</h2>
+     <div class="rocket-grid">
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🚀
+       </div>
+       <h3>Falcon 9</h3>
+       <p>SpaceX's workhorse rocket with proven reusability and high flight frequency</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">70m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">22.8 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🛰️
+       </div>
+       <h3>Atlas V</h3>
+       <p>ULA's reliable heavy-lift rocket with perfect mission success record</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">58.3m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">18.8 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🇷🇺
+       </div>
+       <h3>Soyuz</h3>
+       <p>Russia's most reliable rocket with over 1,900 launches since 1966</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">46.3m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">7.2 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🇮🇳
+       </div>
+       <h3>GSLV Mk III</h3>
+       <p>India's most powerful rocket capable of launching heavy satellites and crew missions</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">43.4m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">10 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🇯🇵
+       </div>
+       <h3>H3</h3>
+       <p>Japan's next-generation rocket designed for cost-effective satellite launches</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">63m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">6.5 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Active</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🚀
+       </div>
+       <h3>Electron</h3>
+       <p>Rocket Lab's small-lift rocket optimized for small satellite constellations</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">18m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">0.3 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Operational</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Future Concepts Section -->
+    <div class="rocket-section">
+     <h2 class="section-title">🔮 Future Concepts</h2>
+     <div class="rocket-grid">
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🌌
+       </div>
+       <h3>SpaceX BFR</h3>
+       <p>Early concept that evolved into Starship - designed for Mars colonization</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">Height</span> <span class="spec-value">118m</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">150 tons</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Evolved</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        🛸
+       </div>
+       <h3>Nuclear Thermal</h3>
+       <p>Future propulsion system using nuclear reactors for deep space missions</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">ISP</span> <span class="spec-value">900s</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Efficiency</span> <span class="spec-value">2x Chemical</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Research</span>
+        </div>
+       </div>
+      </div>
+      <div class="rocket-card">
+       <div class="rocket-icon">
+        ⚡
+       </div>
+       <h3>Ion Propulsion</h3>
+       <p>Electric propulsion system for long-duration deep space missions</p>
+       <div class="specs">
+        <div class="spec-item"><span class="spec-label">ISP</span> <span class="spec-value">3000s+</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Thrust</span> <span class="spec-value">Low</span>
+        </div>
+        <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">In Use</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Comparison Chart Section -->
+    <div class="rocket-section">
+     <h2 class="section-title">📊 Rocket Comparison</h2>
+     <div class="comparison-table">
+      <div class="table-container">
+       <table class="rocket-table">
+        <thead>
+         <tr>
+          <th>Rocket</th>
+          <th>Height</th>
+          <th>Payload (LEO)</th>
+          <th>First Flight</th>
+          <th>Status</th>
+          <th>Reusable</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td><strong>SpaceX Starship</strong></td>
+          <td>120m</td>
+          <td>100+ tons</td>
+          <td>2024</td>
+          <td>Testing</td>
+          <td>✅ Full</td>
+         </tr>
+         <tr>
+          <td><strong>Falcon Heavy</strong></td>
+          <td>70m</td>
+          <td>63.8 tons</td>
+          <td>2018</td>
+          <td>Operational</td>
+          <td>✅ Partial</td>
+         </tr>
+         <tr>
+          <td><strong>NASA SLS</strong></td>
+          <td>98m</td>
+          <td>95 tons</td>
+          <td>2022</td>
+          <td>Operational</td>
+          <td>❌ No</td>
+         </tr>
+         <tr>
+          <td><strong>Long March 9</strong></td>
+          <td>103m</td>
+          <td>140 tons</td>
+          <td>~2030</td>
+          <td>Development</td>
+          <td>✅ Planned</td>
+         </tr>
+         <tr>
+          <td><strong>New Glenn</strong></td>
+          <td>95m</td>
+          <td>45 tons</td>
+          <td>2024</td>
+          <td>Development</td>
+          <td>✅ Partial</td>
+         </tr>
+         <tr>
+          <td><strong>Ariane 6</strong></td>
+          <td>63m</td>
+          <td>21.6 tons</td>
+          <td>2024</td>
+          <td>Active</td>
+          <td>❌ No</td>
+         </tr>
+         <tr>
+          <td><strong>Vulcan Centaur</strong></td>
+          <td>61.6m</td>
+          <td>27 tons</td>
+          <td>2024</td>
+          <td>Active</td>
+          <td>🔄 Future</td>
+         </tr>
+         <tr>
+          <td><strong>Falcon 9</strong></td>
+          <td>70m</td>
+          <td>22.8 tons</td>
+          <td>2010</td>
+          <td>Operational</td>
+          <td>✅ Partial</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Missions Page -->
+  <div id="missions" class="page">
+   <div class="container">
+    <h1 class="page-title">Space Missions</h1>
+    <div class="rocket-grid">
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🌙
+      </div>
+      <h3>Artemis III</h3>
+      <p>NASA's mission to land the first woman and next man on the Moon's south pole</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Launch</span> <span class="spec-value">2026</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Duration</span> <span class="spec-value">7 days</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Crew</span> <span class="spec-value">4 astronauts</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🔴
+      </div>
+      <h3>Mars Sample Return</h3>
+      <p>Joint NASA-ESA mission to bring Martian samples back to Earth for analysis</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Launch</span> <span class="spec-value">2028</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Duration</span> <span class="spec-value">7 years</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Samples</span> <span class="spec-value">30+ tubes</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🪐
+      </div>
+      <h3>Europa Clipper</h3>
+      <p>NASA mission to study Jupiter's moon Europa and its subsurface ocean</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Launch</span> <span class="spec-value">2024</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Arrival</span> <span class="spec-value">2030</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Flybys</span> <span class="spec-value">49 planned</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🛰️
+      </div>
+      <h3>James Webb Deep Field</h3>
+      <p>Ongoing observations of the most distant galaxies in the universe</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Distance</span> <span class="spec-value">13.5B ly</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Wavelength</span> <span class="spec-value">Infrared</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Active</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🚀
+      </div>
+      <h3>Dear Moon</h3>
+      <p>SpaceX's first commercial lunar flyby mission with civilian crew</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Launch</span> <span class="spec-value">TBD</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Duration</span> <span class="spec-value">6 days</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Crew</span> <span class="spec-value">8 civilians</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🌍
+      </div>
+      <h3>Lunar Gateway</h3>
+      <p>International space station in lunar orbit supporting Artemis missions</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Launch</span> <span class="spec-value">2025</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Orbit</span> <span class="spec-value">Lunar</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Partners</span> <span class="spec-value">5 agencies</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Companies Page -->
+  <div id="companies" class="page">
+   <div class="container">
+    <h1 class="page-title">Space Companies</h1>
+    <div class="rocket-grid">
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🚀
+      </div>
+      <h3>SpaceX</h3>
+      <p>Revolutionary space company focused on making life multiplanetary through reusable rockets</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Founded</span> <span class="spec-value">2002</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Launches</span> <span class="spec-value">300+</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Employees</span> <span class="spec-value">13,000+</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🏛️
+      </div>
+      <h3>NASA</h3>
+      <p>America's space agency leading human exploration and scientific discovery</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Founded</span> <span class="spec-value">1958</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Budget</span> <span class="spec-value">$25B</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Centers</span> <span class="spec-value">10 major</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       💫
+      </div>
+      <h3>Blue Origin</h3>
+      <p>Jeff Bezos' space company developing reusable rockets for space tourism and cargo</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Founded</span> <span class="spec-value">2000</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Flights</span> <span class="spec-value">25+ suborbital</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Focus</span> <span class="spec-value">Tourism</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🇪🇺
+      </div>
+      <h3>ESA</h3>
+      <p>European Space Agency coordinating space activities across 22 member states</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Founded</span> <span class="spec-value">1975</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Members</span> <span class="spec-value">22 states</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Budget</span> <span class="spec-value">€7.15B</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🌟
+      </div>
+      <h3>ULA</h3>
+      <p>United Launch Alliance providing reliable launch services for government missions</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Founded</span> <span class="spec-value">2006</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Success Rate</span> <span class="spec-value">100%</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Missions</span> <span class="spec-value">150+</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🐉
+      </div>
+      <h3>CNSA</h3>
+      <p>China National Space Administration advancing China's space exploration goals</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Founded</span> <span class="spec-value">1993</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Taikonauts</span> <span class="spec-value">20+</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Station</span> <span class="spec-value">Tiangong</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Timeline Page -->
+  <div id="timeline" class="page">
+   <div class="container about-content">
+    <h1 class="page-title">Space Exploration Timeline</h1>
+    <div class="about-section">
+     <h2>The Space Race Era</h2>
+     <div class="timeline">
+      <div class="timeline-item">
+       <div class="timeline-year">
+        1957
+       </div>
+       <div class="timeline-content">
+        <h3>Sputnik 1</h3>
+        <p>Soviet Union launches first artificial satellite, beginning the Space Age</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        1961
+       </div>
+       <div class="timeline-content">
+        <h3>First Human in Space</h3>
+        <p>Yuri Gagarin becomes the first human to orbit Earth</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        1969
+       </div>
+       <div class="timeline-content">
+        <h3>Moon Landing</h3>
+        <p>Apollo 11 lands first humans on the Moon</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="about-section">
+     <h2>Space Station Era</h2>
+     <div class="timeline">
+      <div class="timeline-item">
+       <div class="timeline-year">
+        1971
+       </div>
+       <div class="timeline-content">
+        <h3>First Space Station</h3>
+        <p>Soviet Salyut 1 becomes first space station</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        1981
+       </div>
+       <div class="timeline-content">
+        <h3>Space Shuttle</h3>
+        <p>First reusable spacecraft begins operations</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        1998
+       </div>
+       <div class="timeline-content">
+        <h3>ISS Construction</h3>
+        <p>International Space Station construction begins</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="about-section">
+     <h2>Commercial Space Era</h2>
+     <div class="timeline">
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2008
+       </div>
+       <div class="timeline-content">
+        <h3>Falcon 1 Success</h3>
+        <p>First privately developed rocket reaches orbit</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2015
+       </div>
+       <div class="timeline-content">
+        <h3>Rocket Landing</h3>
+        <p>First successful orbital rocket landing and reuse</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2020
+       </div>
+       <div class="timeline-content">
+        <h3>Commercial Crew</h3>
+        <p>SpaceX launches first commercial crew to ISS</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="about-section">
+     <h2>Future Missions</h2>
+     <div class="timeline">
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2025
+       </div>
+       <div class="timeline-content">
+        <h3>Lunar Gateway</h3>
+        <p>International lunar space station begins operations</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2026
+       </div>
+       <div class="timeline-content">
+        <h3>Return to Moon</h3>
+        <p>Artemis III lands humans on lunar surface</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2030s
+       </div>
+       <div class="timeline-content">
+        <h3>Mars Missions</h3>
+        <p>First crewed missions to the Red Planet</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- News Page -->
+  <div id="news" class="page">
+   <div class="container">
+    <h1 class="page-title">Latest Space News</h1>
+    <div class="rocket-grid">
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🚀
+      </div>
+      <h3>Starship Test Flight Success</h3>
+      <p>SpaceX achieves major milestone with successful Starship orbital test flight and landing</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Date</span> <span class="spec-value">Dec 2024</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Duration</span> <span class="spec-value">90 minutes</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Status</span> <span class="spec-value">Success</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🌙
+      </div>
+      <h3>Artemis Program Update</h3>
+      <p>NASA announces crew selection for Artemis III lunar landing mission</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Crew</span> <span class="spec-value">4 selected</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Training</span> <span class="spec-value">18 months</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Mission</span> <span class="spec-value">2026</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🛰️
+      </div>
+      <h3>Webb Telescope Discovery</h3>
+      <p>James Webb Space Telescope discovers potentially habitable exoplanets</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Planets</span> <span class="spec-value">12 found</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Distance</span> <span class="spec-value">40 ly</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Atmosphere</span> <span class="spec-value">Water vapor</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       💫
+      </div>
+      <h3>New Glenn Debut</h3>
+      <p>Blue Origin's heavy-lift rocket completes successful maiden flight</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Payload</span> <span class="spec-value">25 tons</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Landing</span> <span class="spec-value">Success</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Next</span> <span class="spec-value">Q1 2025</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🔴
+      </div>
+      <h3>Mars Sample Progress</h3>
+      <p>Perseverance rover collects final samples for Mars Sample Return mission</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Samples</span> <span class="spec-value">38 tubes</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Return</span> <span class="spec-value">2033</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Analysis</span> <span class="spec-value">Earth labs</span>
+       </div>
+      </div>
+     </div>
+     <div class="rocket-card">
+      <div class="rocket-icon">
+       🇪🇺
+      </div>
+      <h3>Ariane 6 Milestone</h3>
+      <p>European rocket completes 10th successful mission, establishing reliability</p>
+      <div class="specs">
+       <div class="spec-item"><span class="spec-label">Missions</span> <span class="spec-value">10/10</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Payloads</span> <span class="spec-value">45 satellites</span>
+       </div>
+       <div class="spec-item"><span class="spec-label">Success</span> <span class="spec-value">100%</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- About Page -->
+  <div id="about" class="page">
+   <div class="container about-content">
+    <h1 class="page-title">About Space Exploration</h1>
+    <div class="about-section">
+     <h2>The New Space Age</h2>
+     <p>We are living in an unprecedented era of space exploration. Private companies and government agencies are working together to push the boundaries of what's possible, developing revolutionary technologies that will enable humanity to become a multi-planetary species.</p>
+     <p>Modern rockets are more powerful, more efficient, and more reusable than ever before. This new generation of launch vehicles is making space more accessible and paving the way for ambitious missions to the Moon, Mars, and beyond.</p>
+    </div>
+    <div class="about-section">
+     <h2>Recent Milestones</h2>
+     <div class="timeline">
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2024
+       </div>
+       <div class="timeline-content">
+        <h3>Starship Test Flights</h3>
+        <p>SpaceX continues testing the world's most powerful rocket system</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2023
+       </div>
+       <div class="timeline-content">
+        <h3>Vulcan Debut</h3>
+        <p>ULA successfully launches its next-generation rocket</p>
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2022
+       </div>
+       <div class="timeline-content">
+        <h3>Artemis I</h3>
+        <p>NASA's Orion spacecraft completes successful Moon mission</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="about-section">
+     <h2>The Future</h2>
+     <p>The coming years will see even more exciting developments in space technology. From lunar bases to Mars missions, from space tourism to asteroid mining, the possibilities are endless.</p>
+     <p>These advanced rockets are not just vehicles—they're the keys to humanity's future among the stars.</p>
+    </div>
+   </div>
+  </div><!-- Registration Page -->
+  <div id="register" class="page">
+   <div class="container register-container">
+    <h1 class="page-title">🚀 Space Program Registration</h1>
+    <div class="register-form">
+     <h2 style="text-align: center; margin-bottom: 2rem; color: #ffffff; font-size: 1.75rem;">Join Our Space Community</h2>
+     <p style="text-align: center; color: rgba(255, 255, 255, 0.7); margin-bottom: 2.5rem; font-size: 1.1rem;">Register to get exclusive updates on rocket launches, space missions, and cutting-edge space technology.</p>
+     <form id="registrationForm">
+      <div class="form-group"><label for="fullName">Full Name *</label> <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-group"><label for="usn">University Seat Number (USN) *</label> <input type="text" id="usn" name="usn" placeholder="Enter your USN (e.g., 1AB21CS001)" required pattern="[0-9][A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{3}" title="Please enter a valid USN format (e.g., 1AB21CS001)">
+      </div>
+      <div class="form-group"><label for="branch">Branch/Department *</label> <select id="branch" name="branch" required> <option value="">Select your branch</option> <option value="Computer Science Engineering">Computer Science Engineering (CSE)</option> <option value="Information Science Engineering">Information Science Engineering (ISE)</option> <option value="Electronics and Communication">Electronics and Communication (ECE)</option> <option value="Electrical Engineering">Electrical Engineering (EEE)</option> <option value="Mechanical Engineering">Mechanical Engineering (ME)</option> <option value="Civil Engineering">Civil Engineering (CE)</option> <option value="Aerospace Engineering">Aerospace Engineering (AE)</option> <option value="Chemical Engineering">Chemical Engineering (CHE)</option> <option value="Biotechnology">Biotechnology (BT)</option> <option value="Industrial Engineering">Industrial Engineering (IE)</option> <option value="Other">Other</option> </select>
+      </div><button type="submit" class="submit-button" id="submitBtn"> Register for Space Program </button>
+      <div id="successMessage" class="success-message">
+       🎉 Registration successful! Welcome to the space community. You'll receive updates about the latest rocket launches and space missions.
+      </div>
+      <div id="errorMessage" class="error-message">
+       ❌ Registration failed. Please check your information and try again.
+      </div>
+     </form>
+    </div>
+   </div>
+  </div><!-- Starship Detail Page -->
+  <div id="starship-detail" class="page">
+   <div class="container"><a href="#rockets" class="back-button" onclick="navigateToPage('rockets'); return false;">← Back to Rockets</a>
+    <div class="detail-header">
+     <div style="font-size: 5rem; margin-bottom: 1rem;">
+      🚀
+     </div>
+     <h1 id="starship-name-detail">SpaceX Starship</h1>
+     <p id="starship-description-detail" style="color: rgba(255, 255, 255, 0.7); font-size: 1.25rem;">The world's most powerful launch vehicle, designed for missions to Mars and beyond</p>
+    </div>
+    <div class="detail-content">
+     <div class="detail-section">
+      <h2>Overview</h2>
+      <p>Starship is a fully reusable transportation system designed to carry both crew and cargo to Earth orbit, the Moon, Mars, and beyond. It is the world's most powerful launch vehicle ever developed, capable of carrying up to 100 metric tons to low Earth orbit.</p>
+      <p>The system consists of two stages: the Super Heavy booster and the Starship spacecraft. Both stages are designed to be fully and rapidly reusable, dramatically reducing the cost of space access.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Key Specifications</h2>
+      <div class="stat-grid">
+       <div class="stat-box">
+        <div class="stat-value">
+         120m
+        </div>
+        <div class="stat-label">
+         Total Height
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         100+
+        </div>
+        <div class="stat-label">
+         Payload (tons)
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         33
+        </div>
+        <div class="stat-label">
+         Raptor Engines
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         9m
+        </div>
+        <div class="stat-label">
+         Diameter
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="detail-content" style="margin-top: 2rem;">
+     <div class="detail-section">
+      <h2>Capabilities</h2>
+      <p>Starship is designed to be the most versatile spacecraft ever built. It can carry satellites to orbit, transport crew and cargo to the International Space Station, enable lunar missions under NASA's Artemis program, and eventually facilitate the colonization of Mars.</p>
+      <p>The spacecraft features a large payload bay, life support systems for long-duration missions, and the ability to refuel in orbit for deep space missions.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Development Status</h2>
+      <p>SpaceX is actively testing Starship through a series of increasingly complex flight tests. Each test provides valuable data that helps refine the design and operational procedures.</p>
+      <p>The company aims to achieve full operational capability in the coming years, with plans for both commercial and government missions, including NASA's Artemis lunar landing missions.</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- Falcon Heavy Detail Page -->
+  <div id="falcon-detail" class="page">
+   <div class="container"><a href="#rockets" class="back-button" onclick="navigateToPage('rockets'); return false;">← Back to Rockets</a>
+    <div class="detail-header">
+     <div style="font-size: 5rem; margin-bottom: 1rem;">
+      🛸
+     </div>
+     <h1 id="falcon-name-detail">Falcon Heavy</h1>
+     <p id="falcon-description-detail" style="color: rgba(255, 255, 255, 0.7); font-size: 1.25rem;">The most powerful operational rocket, capable of lifting massive payloads to orbit</p>
+    </div>
+    <div class="detail-content">
+     <div class="detail-section">
+      <h2>Overview</h2>
+      <p>Falcon Heavy is the most powerful operational rocket in the world by a factor of two. With the ability to lift into orbit nearly 64 metric tons, Falcon Heavy can carry more than twice the payload of the next closest operational vehicle.</p>
+      <p>The rocket consists of three Falcon 9 first-stage boosters strapped together, providing a total of 27 Merlin engines generating more than 5 million pounds of thrust at liftoff.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Key Specifications</h2>
+      <div class="stat-grid">
+       <div class="stat-box">
+        <div class="stat-value">
+         70m
+        </div>
+        <div class="stat-label">
+         Total Height
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         63.8
+        </div>
+        <div class="stat-label">
+         Payload (tons)
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         27
+        </div>
+        <div class="stat-label">
+         Merlin Engines
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         5M+
+        </div>
+        <div class="stat-label">
+         Lbs Thrust
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="detail-content" style="margin-top: 2rem;">
+     <div class="detail-section">
+      <h2>Reusability</h2>
+      <p>Following liftoff, Falcon Heavy's two side boosters separate and return to Earth, landing simultaneously at SpaceX's Landing Zones. The center core lands on a drone ship in the ocean.</p>
+      <p>This reusability dramatically reduces the cost of access to space, making Falcon Heavy an economical choice for heavy-lift missions.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Mission Profile</h2>
+      <p>Falcon Heavy is ideal for launching large satellites, space station cargo, and even crewed missions to the Moon or Mars. It has successfully launched numerous commercial and government payloads.</p>
+      <p>The rocket's proven track record and reliability make it a preferred choice for high-value missions requiring heavy-lift capability.</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- Vulcan Centaur Detail Page -->
+  <div id="vulcan-detail" class="page">
+   <div class="container"><a href="#rockets" class="back-button" onclick="navigateToPage('rockets'); return false;">← Back to Rockets</a>
+    <div class="detail-header">
+     <div style="font-size: 5rem; margin-bottom: 1rem;">
+      🌟
+     </div>
+     <h1 id="vulcan-name-detail">Vulcan Centaur</h1>
+     <p id="vulcan-description-detail" style="color: rgba(255, 255, 255, 0.7); font-size: 1.25rem;">ULA's next-generation rocket combining reliability with cutting-edge technology</p>
+    </div>
+    <div class="detail-content">
+     <div class="detail-section">
+      <h2>Overview</h2>
+      <p>Vulcan Centaur is United Launch Alliance's next-generation launch system, designed to provide reliable, cost-effective access to space. It combines decades of launch experience with modern technology and innovation.</p>
+      <p>The rocket features the powerful BE-4 engines, an advanced Centaur upper stage, and optional solid rocket boosters for additional thrust when needed.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Key Specifications</h2>
+      <div class="stat-grid">
+       <div class="stat-box">
+        <div class="stat-value">
+         61.6m
+        </div>
+        <div class="stat-label">
+         Total Height
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         27
+        </div>
+        <div class="stat-label">
+         Payload (tons)
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         2
+        </div>
+        <div class="stat-label">
+         BE-4 Engines
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         0-6
+        </div>
+        <div class="stat-label">
+         Solid Boosters
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="detail-content" style="margin-top: 2rem;">
+     <div class="detail-section">
+      <h2>Innovation</h2>
+      <p>Vulcan Centaur introduces several innovations, including the use of Blue Origin's BE-4 engines, which burn liquid methane and liquid oxygen. The rocket also features an advanced Centaur upper stage with extended mission duration capabilities.</p>
+      <p>ULA is developing engine recovery technology called SMART (Sensible Modular Autonomous Return Technology) to enable partial reusability.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Mission Versatility</h2>
+      <p>Vulcan Centaur is designed to serve a wide range of missions, from commercial satellite launches to national security payloads and deep space missions. Its modular design allows for configuration flexibility.</p>
+      <p>The rocket successfully completed its maiden flight in 2024, demonstrating its capabilities and reliability for future missions.</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- NASA SLS Detail Page -->
+  <div id="sls-detail" class="page">
+   <div class="container"><a href="#rockets" class="back-button" onclick="navigateToPage('rockets'); return false;">← Back to Rockets</a>
+    <div class="detail-header">
+     <div style="font-size: 5rem; margin-bottom: 1rem;">
+      🚁
+     </div>
+     <h1 id="sls-name-detail">NASA SLS</h1>
+     <p id="sls-description-detail" style="color: rgba(255, 255, 255, 0.7); font-size: 1.25rem;">NASA's most powerful rocket ever built, designed for deep space exploration and Artemis missions</p>
+    </div>
+    <div class="detail-content">
+     <div class="detail-section">
+      <h2>Overview</h2>
+      <p>The Space Launch System (SLS) is NASA's most powerful rocket ever built, designed to enable human exploration beyond Earth orbit. It serves as the backbone of NASA's Artemis program, which aims to return humans to the Moon and eventually send them to Mars.</p>
+      <p>SLS combines proven technologies from the Space Shuttle program with modern innovations to create an unprecedented deep space exploration capability.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Key Specifications</h2>
+      <div class="stat-grid">
+       <div class="stat-box">
+        <div class="stat-value">
+         98m
+        </div>
+        <div class="stat-label">
+         Total Height
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         95
+        </div>
+        <div class="stat-label">
+         Payload (tons)
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         4
+        </div>
+        <div class="stat-label">
+         RS-25 Engines
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         8.8M
+        </div>
+        <div class="stat-label">
+         Lbs Thrust
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="detail-content" style="margin-top: 2rem;">
+     <div class="detail-section">
+      <h2>Artemis Program</h2>
+      <p>SLS is the cornerstone of NASA's Artemis program, designed to land the first woman and next man on the Moon. The rocket successfully completed its first mission, Artemis I, in 2022, sending an uncrewed Orion spacecraft around the Moon.</p>
+      <p>Future missions will carry astronauts to lunar orbit and eventually to the lunar surface, establishing a sustainable presence on the Moon as a stepping stone to Mars.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Advanced Capabilities</h2>
+      <p>SLS features four RS-25 engines that previously powered Space Shuttle missions, along with two solid rocket boosters. The rocket can be configured in different variants to support various mission requirements.</p>
+      <p>The Block 1B variant, currently in development, will feature the more powerful Exploration Upper Stage, enabling even more ambitious deep space missions.</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- New Glenn Detail Page -->
+  <div id="new-glenn-detail" class="page">
+   <div class="container"><a href="#rockets" class="back-button" onclick="navigateToPage('rockets'); return false;">← Back to Rockets</a>
+    <div class="detail-header">
+     <div style="font-size: 5rem; margin-bottom: 1rem;">
+      💫
+     </div>
+     <h1 id="new-glenn-name-detail">Blue Origin New Glenn</h1>
+     <p id="new-glenn-description-detail" style="color: rgba(255, 255, 255, 0.7); font-size: 1.25rem;">Blue Origin's heavy-lift rocket with reusable first stage for commercial and government missions</p>
+    </div>
+    <div class="detail-content">
+     <div class="detail-section">
+      <h2>Overview</h2>
+      <p>New Glenn is Blue Origin's orbital-class rocket designed to serve the growing commercial space market. Named after astronaut John Glenn, it represents Blue Origin's commitment to making space more accessible through reusability and reliability.</p>
+      <p>The rocket features seven BE-4 engines in its first stage and is designed for high-frequency launches with rapid turnaround times.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Key Specifications</h2>
+      <div class="stat-grid">
+       <div class="stat-box">
+        <div class="stat-value">
+         95m
+        </div>
+        <div class="stat-label">
+         Total Height
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         45
+        </div>
+        <div class="stat-label">
+         Payload (tons)
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         7
+        </div>
+        <div class="stat-label">
+         BE-4 Engines
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         3.85M
+        </div>
+        <div class="stat-label">
+         Lbs Thrust
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="detail-content" style="margin-top: 2rem;">
+     <div class="detail-section">
+      <h2>Reusability Focus</h2>
+      <p>New Glenn's first stage is designed to land vertically on a sea-going platform, similar to SpaceX's approach but with Blue Origin's own innovations. The company aims to reuse boosters multiple times to reduce launch costs.</p>
+      <p>Blue Origin has invested heavily in manufacturing capabilities to support high-frequency launches, with plans to eventually launch multiple times per month.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Market Position</h2>
+      <p>New Glenn is positioned to compete in the heavy-lift commercial launch market, targeting satellite constellations, deep space missions, and government payloads. The rocket's large payload fairing can accommodate multiple satellites or large spacecraft.</p>
+      <p>Blue Origin has secured several commercial contracts and is working towards its first orbital flight, marking the company's transition from suborbital to orbital capabilities.</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- Ariane 6 Detail Page -->
+  <div id="ariane6-detail" class="page">
+   <div class="container"><a href="#rockets" class="back-button" onclick="navigateToPage('rockets'); return false;">← Back to Rockets</a>
+    <div class="detail-header">
+     <div style="font-size: 5rem; margin-bottom: 1rem;">
+      🇪🇺
+     </div>
+     <h1 id="ariane6-name-detail">Ariane 6</h1>
+     <p id="ariane6-description-detail" style="color: rgba(255, 255, 255, 0.7); font-size: 1.25rem;">Europe's versatile launcher providing independent access to space with flexible configurations</p>
+    </div>
+    <div class="detail-content">
+     <div class="detail-section">
+      <h2>Overview</h2>
+      <p>Ariane 6 is the European Space Agency's next-generation launcher, designed to provide Europe with independent, reliable, and cost-effective access to space. It replaces the Ariane 5 with improved flexibility and reduced costs.</p>
+      <p>The rocket comes in two main configurations: Ariane 62 with two solid boosters and Ariane 64 with four solid boosters, allowing it to serve a wide range of mission requirements.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Key Specifications</h2>
+      <div class="stat-grid">
+       <div class="stat-box">
+        <div class="stat-value">
+         63m
+        </div>
+        <div class="stat-label">
+         Total Height
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         21.6
+        </div>
+        <div class="stat-label">
+         Payload (tons)
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         1
+        </div>
+        <div class="stat-label">
+         Vulcain Engine
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         2-4
+        </div>
+        <div class="stat-label">
+         Solid Boosters
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="detail-content" style="margin-top: 2rem;">
+     <div class="detail-section">
+      <h2>European Independence</h2>
+      <p>Ariane 6 ensures Europe's strategic autonomy in space access, supporting both commercial missions and critical government payloads. The rocket is designed to be competitive in the global launch market while maintaining European technological sovereignty.</p>
+      <p>The launcher supports ESA's ambitious space exploration programs, including missions to Mars, Jupiter's moons, and other deep space destinations.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Operational Flexibility</h2>
+      <p>The modular design of Ariane 6 allows for mission-specific configurations, optimizing performance and cost for each payload. The rocket can launch single large satellites or multiple smaller ones in a rideshare configuration.</p>
+      <p>Ariane 6 successfully completed its inaugural flight in 2024, marking a new era for European space capabilities and positioning Europe as a major player in the commercial launch market.</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- Long March 9 Detail Page -->
+  <div id="long-march-detail" class="page">
+   <div class="container"><a href="#rockets" class="back-button" onclick="navigateToPage('rockets'); return false;">← Back to Rockets</a>
+    <div class="detail-header">
+     <div style="font-size: 5rem; margin-bottom: 1rem;">
+      🐉
+     </div>
+     <h1 id="long-march-name-detail">Long March 9</h1>
+     <p id="long-march-description-detail" style="color: rgba(255, 255, 255, 0.7); font-size: 1.25rem;">China's super heavy-lift rocket designed for lunar missions and deep space exploration</p>
+    </div>
+    <div class="detail-content">
+     <div class="detail-section">
+      <h2>Overview</h2>
+      <p>Long March 9 is China's most ambitious rocket project, designed as a super heavy-lift vehicle capable of supporting lunar missions, Mars exploration, and other deep space endeavors. It represents China's commitment to becoming a leading space power.</p>
+      <p>The rocket is being developed to support China's lunar base program and eventual crewed missions to Mars, positioning the country as a major player in human space exploration.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Key Specifications</h2>
+      <div class="stat-grid">
+       <div class="stat-box">
+        <div class="stat-value">
+         103m
+        </div>
+        <div class="stat-label">
+         Total Height
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         140
+        </div>
+        <div class="stat-label">
+         Payload (tons)
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         30
+        </div>
+        <div class="stat-label">
+         YF-130 Engines
+        </div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-value">
+         10.4m
+        </div>
+        <div class="stat-label">
+         Core Diameter
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="detail-content" style="margin-top: 2rem;">
+     <div class="detail-section">
+      <h2>Lunar Ambitions</h2>
+      <p>Long March 9 is specifically designed to support China's lunar exploration program, including the establishment of a permanent lunar research station. The rocket's massive payload capacity enables the transport of large habitation modules and equipment.</p>
+      <p>China plans to use Long March 9 for crewed lunar missions in the 2030s, competing directly with NASA's Artemis program and establishing China as a major lunar power.</p>
+     </div>
+     <div class="detail-section">
+      <h2>Advanced Technology</h2>
+      <p>The rocket features China's most powerful engines, the YF-130, burning kerosene and liquid oxygen. The design incorporates reusability features, with plans for the first stage to be recoverable and reusable.</p>
+      <p>Long March 9 represents a significant technological leap for China's space program, incorporating lessons learned from previous Long March rockets while pushing the boundaries of Chinese aerospace engineering.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: "🚀 Latest Rockets",
+      hero_title: "Explore the Future of Space Travel",
+      hero_subtitle: "Discover the most advanced rockets pushing the boundaries of human exploration",
+      starship_name: "SpaceX Starship",
+      starship_description: "The world's most powerful launch vehicle, designed for missions to Mars and beyond",
+      falcon_name: "Falcon Heavy",
+      falcon_description: "The most powerful operational rocket, capable of lifting massive payloads to orbit",
+      vulcan_name: "Vulcan Centaur",
+      vulcan_description: "ULA's next-generation rocket combining reliability with cutting-edge technology",
+      sls_name: "NASA SLS",
+      sls_description: "NASA's most powerful rocket ever built, designed for deep space exploration and Artemis missions",
+      new_glenn_name: "Blue Origin New Glenn",
+      new_glenn_description: "Blue Origin's heavy-lift rocket with reusable first stage for commercial and government missions",
+      ariane6_name: "Ariane 6",
+      ariane6_description: "Europe's versatile launcher providing independent access to space with flexible configurations",
+      long_march_name: "Long March 9",
+      long_march_description: "China's super heavy-lift rocket designed for lunar missions and deep space exploration",
+      background_color: "#0a0e1a",
+      accent_color: "#ffffff",
+      text_color: "#ffffff",
+      card_background: "rgba(255, 255, 255, 0.05)",
+      button_color: "#ffffff",
+      font_family: "system-ui",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+      document.body.style.background = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+
+      const starshipNameElements = ['starship-name-home', 'starship-name-rockets', 'starship-name-detail'];
+      starshipNameElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.starship_name || defaultConfig.starship_name;
+      });
+
+      const starshipDescElements = ['starship-description-home', 'starship-description-rockets', 'starship-description-detail'];
+      starshipDescElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.starship_description || defaultConfig.starship_description;
+      });
+
+      const falconNameElements = ['falcon-name-home', 'falcon-name-rockets', 'falcon-name-detail'];
+      falconNameElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.falcon_name || defaultConfig.falcon_name;
+      });
+
+      const falconDescElements = ['falcon-description-home', 'falcon-description-rockets', 'falcon-description-detail'];
+      falconDescElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.falcon_description || defaultConfig.falcon_description;
+      });
+
+      const vulcanNameElements = ['vulcan-name-home', 'vulcan-name-rockets', 'vulcan-name-detail'];
+      vulcanNameElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.vulcan_name || defaultConfig.vulcan_name;
+      });
+
+      const vulcanDescElements = ['vulcan-description-home', 'vulcan-description-rockets', 'vulcan-description-detail'];
+      vulcanDescElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.vulcan_description || defaultConfig.vulcan_description;
+      });
+
+      const slsNameElements = ['sls-name-home', 'sls-name-rockets', 'sls-name-detail'];
+      slsNameElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.sls_name || defaultConfig.sls_name;
+      });
+
+      const slsDescElements = ['sls-description-home', 'sls-description-rockets', 'sls-description-detail'];
+      slsDescElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.sls_description || defaultConfig.sls_description;
+      });
+
+      const newGlennNameElements = ['new-glenn-name-home', 'new-glenn-name-rockets', 'new-glenn-name-detail'];
+      newGlennNameElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.new_glenn_name || defaultConfig.new_glenn_name;
+      });
+
+      const newGlennDescElements = ['new-glenn-description-home', 'new-glenn-description-rockets', 'new-glenn-description-detail'];
+      newGlennDescElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.new_glenn_description || defaultConfig.new_glenn_description;
+      });
+
+      const ariane6NameElements = ['ariane6-name-home', 'ariane6-name-rockets', 'ariane6-name-detail'];
+      ariane6NameElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.ariane6_name || defaultConfig.ariane6_name;
+      });
+
+      const ariane6DescElements = ['ariane6-description-home', 'ariane6-description-rockets', 'ariane6-description-detail'];
+      ariane6DescElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.ariane6_description || defaultConfig.ariane6_description;
+      });
+
+      const longMarchNameElements = ['long-march-name-home', 'long-march-name-rockets', 'long-march-name-detail'];
+      longMarchNameElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.long_march_name || defaultConfig.long_march_name;
+      });
+
+      const longMarchDescElements = ['long-march-description-home', 'long-march-description-rockets', 'long-march-description-detail'];
+      longMarchDescElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = config.long_march_description || defaultConfig.long_march_description;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_background || defaultConfig.card_background,
+              set: (value) => {
+                config.card_background = value;
+                window.elementSdk.setConfig({ card_background: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            },
+            {
+              get: () => config.button_color || defaultConfig.button_color,
+              set: (value) => {
+                config.button_color = value;
+                window.elementSdk.setConfig({ button_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['starship_name', config.starship_name || defaultConfig.starship_name],
+          ['starship_description', config.starship_description || defaultConfig.starship_description],
+          ['falcon_name', config.falcon_name || defaultConfig.falcon_name],
+          ['falcon_description', config.falcon_description || defaultConfig.falcon_description],
+          ['vulcan_name', config.vulcan_name || defaultConfig.vulcan_name],
+          ['vulcan_description', config.vulcan_description || defaultConfig.vulcan_description],
+          ['sls_name', config.sls_name || defaultConfig.sls_name],
+          ['sls_description', config.sls_description || defaultConfig.sls_description],
+          ['new_glenn_name', config.new_glenn_name || defaultConfig.new_glenn_name],
+          ['new_glenn_description', config.new_glenn_description || defaultConfig.new_glenn_description],
+          ['ariane6_name', config.ariane6_name || defaultConfig.ariane6_name],
+          ['ariane6_description', config.ariane6_description || defaultConfig.ariane6_description],
+          ['long_march_name', config.long_march_name || defaultConfig.long_march_name],
+          ['long_march_description', config.long_march_description || defaultConfig.long_march_description]
+        ])
+      });
+    }
+
+    function navigateToPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      
+      const targetLink = document.querySelector(`[data-page="${pageId}"]`);
+      if (targetLink) {
+        targetLink.classList.add('active');
+      }
+      
+      window.scrollTo(0, 0);
+    }
+
+    function navigateToDetail(rocketId) {
+      navigateToPage(`${rocketId}-detail`);
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pageId = link.getAttribute('data-page');
+        navigateToPage(pageId);
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.slice(1);
+      if (hash) {
+        navigateToPage(hash);
+      }
+    });
+
+    if (window.location.hash) {
+      const hash = window.location.hash.slice(1);
+      navigateToPage(hash);
+    }
+
+    // Registration form functionality
+    document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const successMessage = document.getElementById('successMessage');
+      const errorMessage = document.getElementById('errorMessage');
+      const formData = new FormData(this);
+      
+      // Hide previous messages
+      successMessage.style.display = 'none';
+      errorMessage.style.display = 'none';
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="loading-spinner"></span>Registering...';
+      
+      try {
+        // Simulate form processing
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        // Get form values
+        const name = formData.get('fullName');
+        const usn = formData.get('usn');
+        const branch = formData.get('branch');
+        
+        // Basic validation
+        if (!name || !usn || !branch) {
+          throw new Error('All fields are required');
+        }
+        
+        // USN format validation
+        const usnPattern = /^[0-9][A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{3}$/;
+        if (!usnPattern.test(usn.toUpperCase())) {
+          throw new Error('Please enter a valid USN format (e.g., 1AB21CS001)');
+        }
+        
+        // Show success message
+        successMessage.style.display = 'block';
+        
+        // Reset form
+        this.reset();
+        
+        // Scroll to success message
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+      } catch (error) {
+        // Show error message
+        errorMessage.textContent = `❌ ${error.message}`;
+        errorMessage.style.display = 'block';
+        
+        // Scroll to error message
+        errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } finally {
+        // Reset button state
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Register for Space Program';
+      }
+    });
+
+    // USN input formatting
+    document.getElementById('usn').addEventListener('input', function(e) {
+      // Convert to uppercase for better UX
+      this.value = this.value.toUpperCase();
+    });
+
+    // Front page login form functionality
+    document.getElementById('frontLoginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const loginBtn = document.getElementById('frontLoginBtn');
+      const errorMessage = document.getElementById('frontErrorMessage');
+      const loginFormContainer = document.getElementById('loginFormContainer');
+      const loginSuccess = document.getElementById('loginSuccess');
+      const welcomeText = document.getElementById('welcomeText');
+      const formData = new FormData(this);
+      
+      // Hide error message
+      errorMessage.style.display = 'none';
+      
+      // Show loading state
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<span class="loading-spinner"></span>Logging in...';
+      
+      try {
+        // Simulate login processing
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Get form values
+        const name = formData.get('fullName');
+        const usn = formData.get('usn');
+        const branch = formData.get('branch');
+        
+        // Basic validation
+        if (!name || !usn || !branch) {
+          throw new Error('All fields are required');
+        }
+        
+        // USN format validation
+        const usnPattern = /^[0-9][A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{3}$/;
+        if (!usnPattern.test(usn.toUpperCase())) {
+          throw new Error('Please enter a valid USN format (e.g., 1AB21CS001)');
+        }
+        
+        // Store user info for welcome message
+        const firstName = name.split(' ')[0];
+        welcomeText.textContent = `Welcome, ${firstName}!`;
+        
+        // Hide login form and show success state
+        loginFormContainer.style.display = 'none';
+        loginSuccess.style.display = 'block';
+        
+      } catch (error) {
+        // Show error message
+        errorMessage.textContent = `❌ ${error.message}`;
+        errorMessage.style.display = 'block';
+        
+        // Reset button state
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<span class="button-text">Enter Space Gallery</span><span class="button-arrow">→</span>';
+      }
+    });
+
+    // Front page USN input formatting
+    document.getElementById('frontUsn').addEventListener('input', function(e) {
+      // Convert to uppercase for better UX
+      this.value = this.value.toUpperCase();
+    });
+
+
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99a1d378d7acc1b8',t:'MTc2MjQwMzExNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
